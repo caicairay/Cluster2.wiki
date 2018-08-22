@@ -25,6 +25,7 @@ install.packages(c("curl", "httr"))
 Sys.setenv(CURL_CA_BUNDLE="/path/to/microsoft-r-cacert.pem")
 # find / -name microsoft-r-cacert.pem
 ```
+---
 
 `qsub` command will by default take the R command under /opt if exist.
 Thus, after installing R under private environment, need to change the R command path in the script.
