@@ -1,4 +1,4 @@
-'''bash
+```bash
 [root@gateway .ssh]# ssh cu09
 root@cu09's password:
 Last login: Tue Dec 11 01:31:28 2018 from 11.11.11.200
@@ -665,4 +665,4 @@ Binding NIS service:                                       [  OK  ]
 
 [root@cu09 ~]# ypwhich
 mu01
-'''
+```
