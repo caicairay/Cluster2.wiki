@@ -2,7 +2,7 @@
 [root@gateway .ssh]# ssh cu09
 root@cu09's password:
 Last login: Tue Dec 11 01:31:28 2018 from 11.11.11.200
-[root@cu09 ~]# ^C
+
 [root@cu09 ~]# logout
 Connection to cu09 closed.
 
@@ -13,12 +13,6 @@ known_hosts
 id_dsa
 id_dsa.pub
 
-[root@gateway .ssh]# ssh cu09
-root@cu09's password:
-Last login: Tue Dec 11 01:31:43 2018 from 11.11.11.200
-
-[root@cu09 .ssh]# logout
-Connection to cu09 closed.
 [root@gateway .ssh]# scp /root/.ssh/* cu09:/root/.ssh
 root@cu09's password:
 authorized_keys
@@ -28,190 +22,40 @@ known_hosts
 [root@gateway .ssh]# ssh cu09
 Last login: Tue Dec 11 01:32:41 2018 from 11.11.11.200
 
+```
+
+root ssh into cu09 do not need password
+
+```bash
 [root@cu09 /]# service firewalld stop
 firewalld: unrecognized service
-
 [root@cu09 /]# service fail2ban stop
 fail2ban: unrecognized service
+```
+Try to stop firewall, but failed
 
+```bash
 [root@cu09 /]# service ntpd start
 Starting ntpd:                                             [  OK  ]
 
-[root@cu09 /]# systemctl
--bash: systemctl: command not found
-
 [root@cu09 /]# chkconfig ntpd on
-[root@cu09 /]# chkconfig
-abrt-ccpp       0:off   1:off   2:off   3:on    4:off   5:on    6:off
-abrtd           0:off   1:off   2:off   3:on    4:off   5:on    6:off
-acpid           0:off   1:off   2:on    3:on    4:on    5:on    6:off
-atd             0:off   1:off   2:off   3:on    4:on    5:on    6:off
-auditd          0:off   1:off   2:on    3:on    4:on    5:on    6:off
-autofs          0:off   1:off   2:off   3:on    4:on    5:on    6:off
-blk-availability        0:off   1:on    2:on    3:on    4:on    5:on    6:off
-certmonger      0:off   1:off   2:off   3:on    4:on    5:on    6:off
-cgconfig        0:off   1:off   2:off   3:off   4:off   5:off   6:off
-cgred           0:off   1:off   2:off   3:off   4:off   5:off   6:off
-cpuspeed        0:off   1:on    2:on    3:on    4:on    5:on    6:off
-crond           0:off   1:off   2:on    3:on    4:on    5:on    6:off
-cups            0:off   1:off   2:on    3:on    4:on    5:on    6:off
-haldaemon       0:off   1:off   2:off   3:on    4:on    5:on    6:off
-ip6tables       0:off   1:off   2:on    3:on    4:on    5:on    6:off
-iptables        0:off   1:off   2:on    3:on    4:on    5:on    6:off
-irqbalance      0:off   1:off   2:off   3:on    4:on    5:on    6:off
-kdump           0:off   1:off   2:off   3:on    4:on    5:on    6:off
-lvm2-monitor    0:off   1:on    2:on    3:on    4:on    5:on    6:off
-mcelogd         0:off   1:off   2:off   3:on    4:off   5:on    6:off
-mdmonitor       0:off   1:off   2:on    3:on    4:on    5:on    6:off
-messagebus      0:off   1:off   2:on    3:on    4:on    5:on    6:off
-netconsole      0:off   1:off   2:off   3:off   4:off   5:off   6:off
-netfs           0:off   1:off   2:off   3:on    4:on    5:on    6:off
-network         0:off   1:off   2:on    3:on    4:on    5:on    6:off
-nfs             0:off   1:off   2:off   3:off   4:off   5:off   6:off
-nfslock         0:off   1:off   2:off   3:on    4:on    5:on    6:off
-ntpd            0:off   1:off   2:on    3:on    4:on    5:on    6:off
-ntpdate         0:off   1:off   2:off   3:off   4:off   5:off   6:off
-numad           0:off   1:off   2:off   3:off   4:off   5:off   6:off
-oddjobd         0:off   1:off   2:off   3:off   4:off   5:off   6:off
-portreserve     0:off   1:off   2:on    3:on    4:on    5:on    6:off
-postfix         0:off   1:off   2:on    3:on    4:on    5:on    6:off
-psacct          0:off   1:off   2:off   3:off   4:off   5:off   6:off
-quota_nld       0:off   1:off   2:off   3:off   4:off   5:off   6:off
-rdisc           0:off   1:off   2:off   3:off   4:off   5:off   6:off
-restorecond     0:off   1:off   2:off   3:off   4:off   5:off   6:off
-rhnsd           0:off   1:off   2:on    3:on    4:on    5:on    6:off
-rhsmcertd       0:off   1:off   2:off   3:on    4:on    5:on    6:off
-rngd            0:off   1:off   2:off   3:off   4:off   5:off   6:off
-rpcbind         0:off   1:off   2:on    3:on    4:on    5:on    6:off
-rpcgssd         0:off   1:off   2:off   3:on    4:on    5:on    6:off
-rpcsvcgssd      0:off   1:off   2:off   3:off   4:off   5:off   6:off
-rsyslog         0:off   1:off   2:on    3:on    4:on    5:on    6:off
-saslauthd       0:off   1:off   2:off   3:off   4:off   5:off   6:off
-smartd          0:off   1:off   2:off   3:off   4:off   5:off   6:off
-sshd            0:off   1:off   2:on    3:on    4:on    5:on    6:off
-sssd            0:off   1:off   2:off   3:off   4:off   5:off   6:off
-sysstat         0:off   1:on    2:on    3:on    4:on    5:on    6:off
-udev-post       0:off   1:on    2:on    3:on    4:on    5:on    6:off
-winbind         0:off   1:off   2:off   3:off   4:off   5:off   6:off
-ypbind          0:off   1:off   2:off   3:off   4:off   5:off   6:off
 [root@cu09 /]# chkconfig | grep ntpd
 ntpd            0:off   1:off   2:on    3:on    4:on    5:on    6:off
 ntpdate         0:off   1:off   2:off   3:off   4:off   5:off   6:off
+```
+Start ntpd service to sync time
 
+```bash 
 [root@cu09 /]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-[root@cu09 /]# cat cu10:/etc/hosts /etc/hosts
-cat: cu10:/etc/hosts: No such file or directory
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
-::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-[root@cu09 /]# scp cu10:/etc/hosts /etc/hosts
-ssh: Could not resolve hostname cu10: Name or service not known
-[root@cu09 /]# scp 10.10.10.10:/etc/hosts /etc/hosts
-^C[root@cu09 /]# scp 10.^Cetc/hosts /etc/hosts
+
 [root@cu09 /]# logout
 Connection to cu09 closed.
 
 [root@gateway .ssh]# ssh mu01
 Last login: Fri Nov 30 11:07:24 2018 from gateway
 
-[root@mu01 ~]# cat /etc/hosts
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
-::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-11.11.11.100    mu01
-11.11.11.101    io01
-11.11.11.200    gateway cluster2
-11.11.11.1      cu01
-11.11.11.2      cu02
-11.11.11.3      cu03
-11.11.11.4      cu04
-11.11.11.5      cu05
-11.11.11.6      cu06
-11.11.11.7      cu07
-11.11.11.8      cu08
-11.11.11.9      cu09
-11.11.11.10     cu10
-11.11.11.11     cu11
-11.11.11.12     cu12
-11.11.11.13     cu13
-11.11.11.14     cu14
-11.11.11.15     cu15
-11.11.11.16     cu16
-11.11.11.17     cu17
-11.11.11.18     cu18
-11.11.11.19     cu19
-11.11.11.20     cu20
-11.11.11.21     cu21
-11.11.11.22     cu22
-11.11.11.23     cu23
-11.11.11.24     cu24
-11.11.11.25     cu25
-11.11.11.26     cu26
-11.11.11.27     cu27
-11.11.11.28     cu28
-11.11.11.29     cu29
-11.11.11.30     cu30
-11.11.11.31     cu31
-11.11.11.32     cu32
-11.11.11.33     cu33
-11.11.11.34     cu34
-11.11.11.35     cu35
-11.11.11.36     cu36 fat01
-11.11.11.37     cu37 fat02
-11.11.11.38     cu38 fat03
-11.11.11.39     cu39 fat04
-11.11.11.40     cu40 fat05
-11.11.11.41     cu41 fat06
-11.11.11.42     cu42 fat07
-11.11.11.43     cu43 fat08
-11.11.11.44     cu44 fat09
-10.10.10.100    ibmu01
-10.10.10.101    ibio01
-10.10.10.200    ibgateway
-10.10.10.1      ibcu01
-10.10.10.2      ibcu02
-10.10.10.3      ibcu03
-10.10.10.4      ibcu04
-10.10.10.5      ibcu05
-10.10.10.6      ibcu06
-10.10.10.7      ibcu07
-10.10.10.8      ibcu08
-10.10.10.9      ibcu09
-10.10.10.10     ibcu10
-10.10.10.11     ibcu11
-10.10.10.12     ibcu12
-10.10.10.13     ibcu13
-10.10.10.14     ibcu14
-10.10.10.15     ibcu15
-10.10.10.16     ibcu16
-10.10.10.17     ibcu17
-10.10.10.18     ibcu18
-10.10.10.19     ibcu19
-10.10.10.20     ibcu20
-10.10.10.21     ibcu21
-10.10.10.22     ibcu22
-10.10.10.23     ibcu23
-10.10.10.24     ibcu24
-10.10.10.25     ibcu25
-10.10.10.26     ibcu26
-10.10.10.27     ibcu27
-10.10.10.28     ibcu28
-10.10.10.29     ibcu29
-10.10.10.30     ibcu30
-10.10.10.31     ibcu31
-10.10.10.32     ibcu32
-10.10.10.33     ibcu33
-10.10.10.34     ibcu34
-10.10.10.35     ibcu35
-10.10.10.36     ibcu36 ibfat01
-10.10.10.37     ibcu37 ibfat02
-10.10.10.38     ibcu38 ibfat03
-10.10.10.39     ibcu39 ibfat04
-10.10.10.40     ibcu40 ibfat05
-10.10.10.41     ibcu41 ibfat06
-10.10.10.42     ibcu42 ibfat07
-10.10.10.43     ibcu43 ibfat08
-10.10.10.44     ibcu44 ibfat09
 [root@mu01 ~]# scp /etc/hosts cu09:/etc/hosts
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
@@ -245,7 +89,10 @@ PING cu01 (11.11.11.1) 56(84) bytes of data.
 --- cu01 ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2270ms
 rtt min/avg/max/mdev = 0.098/0.351/0.850/0.352 ms
+```
+cu09 recognize the local domain name now by copying /etc/hosts
 
+```bash
 [root@cu09 ~]# logout
 Connection to cu09 closed.
 [root@mu01 ~]# su kftse
@@ -253,6 +100,9 @@ Connection to cu09 closed.
 kftse@cu09's password:
 
 (vasp) [kftse@mu01 root]$ exit
+```
+normal user still need password
+```bash
 [root@mu01 ~]# ssh cu09
 Last login: Mon Dec 10 17:39:41 2018 from mu01
 
@@ -263,126 +113,6 @@ sshd_config
 Stopping sshd:                                             [  OK  ]
 Starting sshd:                                             [  OK  ]
 
-[root@cu09 ~]# ssh cu01
-Last login: Wed Nov  7 09:33:40 2018 from mu01
-[root@cu01 ~]# ls /etc/yum.repos.d/
-epel.repo  epel-testing.repo  nalimilan-julia-epel-7.repo  rhel-source.repo
-
-[root@cu01 ~]# scp cu01:/etc/yum.repos.d/epel*.repo /etc/yum.repos.d/
-epel.repo
-epel-testing.repo
-[root@cu01 ~]# scp cu01:/etc/yum.repos.d/nalim*.repo /etc/yum.repos.d/
-nalimilan-julia-epel-7.repo
-[root@cu01 ~]# yum stat
-Loaded plugins: aliases, changelog, downloadonly, kabi, presto, product-id, refre
-              : versionlock
-This system is not registered to Red Hat Subscription Management. You can use sub
-Loading support for Red Hat kernel ABI
-No such command: stat. Please use /usr/bin/yum --help
-
-[root@cu01 ~]# yum search pbs
-Loaded plugins: aliases, changelog, downloadonly, kabi, presto, product-id, refre
-              : versionlock
-This system is not registered to Red Hat Subscription Management. You can use sub
-Loading support for Red Hat kernel ABI
-epel/metalink
-epel
-epel/primary
-epel
-nalimilan-julia
-nalimilan-julia/primary_db
-rhel-source
-rhel-source/primary_db
-================================================================= N/S Matched: pb
-apbs-devel.i686 : Libraries and header files for the APBS package
-apbs-devel.x86_64 : Libraries and header files for the APBS package
-apbs-doc.x86_64 : Documentation for the APBS package
-apbs-tools.x86_64 : utility programs that utilize the APBS package
-globus-gram-job-manager-pbs.x86_64 : Grid Community Toolkit - PBS Job Manager Sup
-globus-gram-job-manager-pbs-setup-poll.noarch : Grid Community Toolkit - PBS Job
-globus-gram-job-manager-pbs-setup-seg.x86_64 : Grid Community Toolkit - PBS Job M
-pbstop.x86_64 : Full-screen curses monitor for PBS
-apbs.i686 : Adaptive Poisson Boltzmann Solver
-apbs.x86_64 : Adaptive Poisson Boltzmann Solver
-perl-PBS.x86_64 : Perl binding for the Portable Batch System client library
-
-  Name and summary matches only, use "search all" for everything.
-[root@cu01 ~]# yum search torque
-Loaded plugins: aliases, changelog, downloadonly, kabi, presto, product-id, refre
-              : versionlock
-This system is not registered to Red Hat Subscription Management. You can use sub
-Loading support for Red Hat kernel ABI
-================================================================ N/S Matched: tor
-pdsh-mod-torque.x86_64 : Provides support for running pdsh under Torque jobid
-torque-client.x86_64 : Client part of TORQUE
-torque-devel.i686 : Development tools for programs which will use the torque libr
-torque-devel.x86_64 : Development tools for programs which will use the torque li
-torque-docs.noarch : Documentation files for TORQUE
-torque-gui.x86_64 : Graphical clients for TORQUE
-torque-libs.i686 : Run-time libs for programs which will use the torque library
-torque-libs.x86_64 : Run-time libs for programs which will use the torque library
-torque-mom.x86_64 : Node execution daemon for TORQUE
-torque-pam.i686 : PAM module for TORQUE MOM nodes
-torque-pam.x86_64 : PAM module for TORQUE MOM nodes
-torque-scheduler.x86_64 : Simple fifo scheduler for TORQUE
-torque-server.x86_64 : The main part of TORQUE
-torque.x86_64 : Tera-scale Open-source Resource and QUEue manager
-torque-drmaa.i686 : Run time files for the drmaa interface
-torque-drmaa.x86_64 : Run time files for the drmaa interface
-torque-drmaa-devel.i686 : Development files for the drmaa interface.
-torque-drmaa-devel.x86_64 : Development files for the drmaa interface.
-
-  Name and summary matches only, use "search all" for everything.
-[root@cu01 ~]# yum install torque-mom
-Loaded plugins: aliases, changelog, downloadonly, kabi, presto, product-id, refre
-              : versionlock
-This system is not registered to Red Hat Subscription Management. You can use sub
-Loading support for Red Hat kernel ABI
-Setting up Install Process
-Package torque-mom-4.2.10-9.el6.x86_64 already installed and latest version
-Nothing to do
-[root@cu01 ~]# service pbs_mom restart
-Shutting down TORQUE Mom: shutdown request successful on localhost
-                                                           [  OK  ]
-Starting TORQUE Mom:                                       [  OK  ]
-[root@cu01 ~]# nano /var/
-account/      cvs/          ftp/          kerberos/     lock/         mpi-selecto
-cache/        db/           games/        lib/          log/          named/
-crash/        empty/        gdm/          local/        mail/         nis/
-
-[root@cu01 ~]# scp cu01:/var/lib/torque/server_name /var/lib/torque/server_name
-server_name
-[root@cu01 ~]# scp cu01:/var/lib/torque/mom_priv/config /var/lib/torque/mom_priv/
-config
-[root@cu01 ~]# scp cu01:/var/lib/torque/mom_priv/mom.layout /var/lib/torque/mom_p
-mom.layout
-[root@cu01 ~]# ls
-anaconda-ks.cfg  install.log  install.log.syslog  MLNX_OFED_LINUX-2.3-2.0.1-rhel6
-[root@cu01 ~]# scp cu01:/var/lib/torque/se^Cer_name /var/lib/torque/server_name
-
-[root@cu01 ~]# cd /var/lib/torque/
-[root@cu01 torque]# ls
-aux  checkpoint  mom_logs  mom_priv  pbs_environment  server_name  spool  undeliv
-[root@cu01 torque]# cat server_name
-localhost
-[root@cu01 torque]# cd mom_priv/
-[root@cu01 mom_priv]# ls
-config  jobs  mom.layout  mom.lock
-[root@cu01 mom_priv]# cat config
-# Configuration for pbs_mom.
-$pbsserver mu01
-
-[root@cu01 mom_priv]# cat mom.layout
-nodes=0,1
-
-[root@cu01 mom_priv]# logout
-Connection to cu01 closed.
-[root@cu09 ~]# scp cu01:/etc/ /etc/yum
-yum/         yum.conf     yum.repos.d/
-[root@cu09 ~]# scp cu01:/etc/ /etc/yum.repos.d/r
-redhat.repo       rhel-source.repo
-[root@cu09 ~]# scp cu01:/etc/ /etc/yum.repos.d/r
-redhat.repo       rhel-source.repo
 [root@cu09 ~]# scp cu01:/etc/yum.repos.d/{e,n}* /etc/yum.repos.d/
 epel.repo
 epel-testing.repo
@@ -490,19 +220,10 @@ Starting TORQUE Mom:                                       [  OK  ]
 
 [root@cu09 mom_priv]# chkconfig | grep pbs_mom
 pbs_mom         0:off   1:off   2:on    3:on    4:on    5:on    6:off
+```
+Install pbs_mom
 
-[root@cu09 mom_priv]# ssh cu01
-Last login: Mon Dec 10 17:42:18 2018 from cu09
-
-[root@cu01 ~]# cat /etc/redhat-release
-Red Hat Enterprise Linux Server release 6.5 (Santiago)
-
-[root@cu01 ~]# logout
-Connection to cu01 closed.
-
-[root@cu09 mom_priv]# cat /etc/redhat-release
-Red Hat Enterprise Linux Server release 6.5 (Santiago)
-
+```bash
 [root@cu09 mom_priv]# scp cu01:/root/MLNX*.gz ~/
 MLNX_OFED_LINUX-2.3-2.0.1-rhel6.5-x86_64.gz
 [root@cu09 mom_priv]# cd ~
@@ -520,8 +241,10 @@ Error: One or more required packages for installing MLNX_OFED are missing.
 Please install the missing packages using your Linux distribution Package Managem
 Run:
 yum install tcl gcc-gfortran tk
+```
+Failed to install infiniband software
 
-
+```bash
 [root@cu09 ~]# cd /etc/
 [root@cu09 etc]# cat fstab
 
@@ -578,8 +301,6 @@ tmpfs                         66000656       0   66000656   0% /dev/shm
 /dev/sda2                       495844   39124     431120   9% /boot
 /dev/sda1                       204580     260     204320   1% /boot/efi
 /dev/mapper/vg_cu09-lv_home 1866416580  200256 1771407852   1% /home
-
-
 [root@cu09 /]# service nfs restart
 Shutting down NFS daemon:                                  [  OK  ]
 Shutting down NFS mountd:                                  [  OK  ]
@@ -590,14 +311,6 @@ Starting NFS quotas:                                       [  OK  ]
 Starting NFS mountd:                                       [  OK  ]
 Starting NFS daemon:                                       [  OK  ]
 Starting RPC idmapd:                                       [  OK  ]
-[root@cu09 /]# df
-Filesystem                   1K-blocks    Used  Available Use% Mounted on
-/dev/mapper/vg_cu09-lv_root   51606140 2813636   46171064   6% /
-tmpfs                         66000656       0   66000656   0% /dev/shm
-/dev/sda2                       495844   39124     431120   9% /boot
-/dev/sda1                       204580     260     204320   1% /boot/efi
-/dev/mapper/vg_cu09-lv_home 1866416580  200256 1771407852   1% /home
-
 [root@cu09 /]# service nfs reload
 [root@cu09 /]# service nfs restart
 Shutting down NFS daemon:                                  [  OK  ]
@@ -631,7 +344,10 @@ tmpfs                          66000656           0    66000656   0% /dev/shm
 /dev/mapper/vg_cu09-lv_home 85940250624 74418948096 11521302528  87% /home
 mu01:/opt                     222819328    93529088   117971968  45% /opt
 io01:/public                85940250624 74418948096 11521302528  87% /home
+```
+setup nfs
 
+```bash
 [root@cu09 ~]# yum install ypbind rpcbind
 Loaded plugins: product-id, security, subscription-manager
 This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
@@ -666,3 +382,4 @@ Binding NIS service:                                       [  OK  ]
 [root@cu09 ~]# ypwhich
 mu01
 ```
+setup NIS
